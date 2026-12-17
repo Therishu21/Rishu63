@@ -1,0 +1,42 @@
+#include <stdio.h>
+#include <stdlib.h>
+struct Node {
+    int data;
+    struct Node *left, *right;
+};
+struct Node* newNode(int x) {
+    struct Node* n = malloc(sizeof(struct Node));
+    n->data = x;
+    n->left = n->right = NULL;
+    return n;
+}
+void printKDistance(struct Node* root, int k) {
+    if (root == NULL)
+        return;
+
+    if (k == 0) {
+        printf("%d ", root->data);
+        return;
+    }
+
+    printKDistance(root->left, k - 1);
+    printKDistance(root->right, k - 1);
+}
+
+int main() {
+    struct Node* root = newNode(1);
+
+    root->left = newNode(2);
+    root->right = newNode(3);
+
+    root->left->left = newNode(4);
+    root->left->right = newNode(5);
+
+    int k = 2;
+
+    printf("Nodes at distance %d: ", k);
+    printKDistance(root, k);
+
+    return 0;
+}
+
